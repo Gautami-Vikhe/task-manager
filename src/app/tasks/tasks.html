@@ -1,7 +1,7 @@
 <div style="padding: 20px;">
     <p>Today: {{today | date:'fullDate'}}</p>
-    <input [(ngModel)]="taskName" placeholder="Enter a task"/>
-    <button [disabled]="!taskName.trim()" (click)="onAddTask()">Add Task</button>
+    <input [formControl]="taskNameControl" placeholder="Enter a task"/>
+    <button [disabled]="!taskNameControl.value?.trim()" (click)="onAddTask()">Add Task</button>
 
     <p *ngIf="task.tasks.length==0">No tasks yet-add one above!</p>
 
