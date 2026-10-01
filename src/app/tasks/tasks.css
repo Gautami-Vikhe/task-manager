@@ -42,3 +42,8 @@ li button{
     padding: 4px 10px;
     font-size: 12px;
 }
+.error-messages{
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 4px;
+}

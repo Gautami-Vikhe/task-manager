@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
 import { task } from '../task';
 import { CommonModule } from '@angular/common';
 
@@ -10,7 +10,7 @@ import { CommonModule } from '@angular/common';
   templateUrl: './tasks.html',
 })
 export class Tasks implements OnInit {
-  taskNameControl=new FormControl('');
+  taskNameControl=new FormControl('',[Validators.required,Validators.minLength(3)]);
   today=new Date();
 
   constructor(public task: task){}
@@ -21,7 +21,7 @@ export class Tasks implements OnInit {
 
   onAddTask(){
     const value=this.taskNameControl.value?.trim();
-    if(value){
+    if(value && this.taskNameControl.valid){
     this.task.addTask(value);
     this.taskNameControl.setValue('');
   }
