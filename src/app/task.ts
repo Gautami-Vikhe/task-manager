@@ -18,7 +18,10 @@ export class task{
 
     addTask(taskName:string){
         if(taskName.trim()){
-            this.tasks.push(taskName);
+            this.http.post<any>('https://jsonplaceholder.typicode.com/todos', {title: taskName, completed:false})
+                .subscribe(created=>{
+                    this.tasks.push(created.title);
+                });
         }
     }
     removeTask(index:number){
