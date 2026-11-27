@@ -16,7 +16,7 @@ export class Tasks implements OnInit {
   constructor(public task: task){}
 
   ngOnInit(){
-    console.log('App component initialized.Current tasks:',this.task.tasks);
+    this.task.loadTasks();
   }
 
   onAddTask(){
