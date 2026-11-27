@@ -25,6 +25,10 @@ export class task{
         }
     }
     removeTask(index:number){
-        this.tasks.splice(index,1);
+        this.http.delete('https://jsonplaceholder.typicode.com/todos/' + (index+1))
+        .subscribe(()=>{
+            this.tasks.splice(index,1);
+        });
+        
     }
 }
