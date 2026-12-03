@@ -1,5 +1,6 @@
 import { Injectable } from "@angular/core";
 import {HttpClient} from "@angular/common/http";
+import { TaskItem } from "./task-items";
 
 @Injectable({
     providedIn:'root'
@@ -10,7 +11,7 @@ export class task{
     constructor(private http:HttpClient){}
 
     loadTasks(){
-        this.http.get<any[]>('https://jsonplaceholder.typicode.com/todos?_limit=5')
+        this.http.get<TaskItem[]>('https://jsonplaceholder.typicode.com/todos?_limit=5')
         .subscribe(data=>{
             this.tasks=data.map(item=>item.title);
         });
