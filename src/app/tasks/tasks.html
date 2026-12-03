@@ -12,8 +12,8 @@
 
 
     <ul>
-        <li *ngFor="let t of task.tasks; let i = index">{{t | titlecase}}
-            <button (click)="task.removeTask(i)">Remove</button>
+        <li *ngFor="let t of task.tasks">{{t.title | titlecase}}
+        <button (click)="task.removeTask(t)">Remove</button>
         </li>
     </ul>
 </div>

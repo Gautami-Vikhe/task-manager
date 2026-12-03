@@ -6,29 +6,30 @@ import { TaskItem } from "./task-items";
     providedIn:'root'
 })
 export class task{
-    tasks:string[]=[];
+    tasks:TaskItem[]=[];
 
     constructor(private http:HttpClient){}
 
     loadTasks(){
         this.http.get<TaskItem[]>('https://jsonplaceholder.typicode.com/todos?_limit=5')
         .subscribe(data=>{
-            this.tasks=data.map(item=>item.title);
+            this.tasks=data;
         });
     }
 
     addTask(taskName:string){
         if(taskName.trim()){
-            this.http.post<any>('https://jsonplaceholder.typicode.com/todos', {title: taskName, completed:false})
+            this.http.post<TaskItem>('https://jsonplaceholder.typicode.com/todos', {title: taskName, completed:false})
                 .subscribe(created=>{
-                    this.tasks.push(created.title);
+                    this.tasks.push(created);
                 });
         }
     }
-    removeTask(index:number){
-        this.http.delete('https://jsonplaceholder.typicode.com/todos/' + (index+1))
+    removeTask(item:TaskItem){
+        this.http.delete('https://jsonplaceholder.typicode.com/todos/' + item.id)
         .subscribe(()=>{
-            this.tasks.splice(index,1);
+            const position=this.tasks.indexOf(item);
+            this.tasks.splice(position,1);
         });
         
     }
