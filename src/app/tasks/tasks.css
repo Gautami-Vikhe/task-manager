@@ -47,3 +47,11 @@ li button{
     font-size: 13px;
     margin-top: 4px;
 }
+.done-box{
+    width: auto;
+    padding: 0;
+    margin-right: 10px;
+}
+.task-title{
+    flex: 1;
+}

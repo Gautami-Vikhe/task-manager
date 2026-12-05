@@ -33,4 +33,11 @@ export class task{
         });
         
     }
+    toggleCompleted(item:TaskItem){
+        const updated={...item,completed: !item.completed};
+        this.http.put<TaskItem>('https://jsonplaceholder.typicode.com/todos/' +item.id,updated)
+        .subscribe(result=>{
+            item.completed=result.completed;
+        });
+    }
 }
