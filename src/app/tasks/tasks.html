@@ -1,5 +1,6 @@
 <div style="padding: 20px;">
     <p>Today: {{today | date:'fullDate'}}</p>
+    
     <input [formControl]="taskNameControl" placeholder="Enter a task"/>
     <button [disabled]="taskNameControl.invalid" (click)="onAddTask()">Add Task</button>
 
