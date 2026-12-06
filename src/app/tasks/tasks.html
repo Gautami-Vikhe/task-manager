@@ -9,7 +9,9 @@
         <h4 *ngIf="taskNameControl.hasError('minlength')">Must be atleast 3 characters.</h4>
     </div>
 
-    <p *ngIf="task.tasks().length==0">No tasks yet-add one above!</p>
+    <p *ngIf="task.loading()">Loading tasks...</p>
+    <p class="error-messages" *ngIf="task.errorMessage()">{{ task.errorMessage() }}</p>
+    <p *ngIf="task.tasks().length==0 && !task.loading() && !task.errorMessage()">No tasks yet-add one above!</p>
 
 
    <ul>
