@@ -13,12 +13,12 @@
     <p class="error-messages" *ngIf="task.errorMessage()">{{ task.errorMessage() }}</p>
     <p *ngIf="task.tasks().length==0 && !task.loading() && !task.errorMessage()">No tasks yet-add one above!</p>
 
-
-   <ul>
-        <li *ngFor="let t of task.tasks()">
+<ul>
+    <li *ngFor="let t of task.tasks()">
         <input type="checkbox" class="done-box" [checked]="t.completed" (change)="task.toggleCompleted(t)" />
         <span class="task-title">{{t.title | titlecase}}</span>
+        <a [routerLink]="['/tasks', t.id]">Details</a>
         <button (click)="task.removeTask(t)">Remove</button>
-        </li>
-    </ul>
+    </li>
+</ul>
 </div>

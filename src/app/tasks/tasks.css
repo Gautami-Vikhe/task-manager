@@ -55,3 +55,6 @@ li button{
 .task-title{
     flex: 1;
 }
+li a {
+    margin-right: 10px;
+}
