@@ -1,5 +1,6 @@
 import { Injectable, signal } from "@angular/core";
 import { HttpClient, HttpErrorResponse } from "@angular/common/http";
+import { catchError,of ,retry } from "rxjs";
 import { TaskItem } from "./task-items";
 
 @Injectable({
@@ -17,20 +18,22 @@ export class task{
         this.errorMessage.set('');
 
         this.http.get<TaskItem[]>('https://jsonplaceholder.typicode.com/todos?_limit=5')
-            .subscribe({
-                next: data => {
+            .pipe(
+                retry(2),
+                catchError((err: HttpErrorResponse)=>{
+                    if(err.status==0){
+                        this.errorMessage.set('Cannot reach the server.Please check your internet.');
+                    }
+                    else{
+                        this.errorMessage.set('Could not load tasks (error '+err.status + ').');
+                    }
+                    return of([] as TaskItem[]);
+                })
+            )
+            .subscribe(data => {
                     this.tasks.set(data);
                     this.loading.set(false);
-                },
-                error: (err: HttpErrorResponse) => {
-                    if (err.status === 0) {
-                        this.errorMessage.set('Cannot reach the server. Please check your internet.');
-                    } else {
-                        this.errorMessage.set('Could not load tasks (error ' + err.status + ').');
-                    }
-                    this.loading.set(false);
-                }
-            });
+                });
     }
 
     addTask(taskName:string){
