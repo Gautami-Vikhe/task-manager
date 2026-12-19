@@ -40,7 +40,7 @@ export class task{
 
     addTask(taskName:string){
         if(taskName.trim()){
-            this.http.post<TaskItem>('https://jsonplaceholder.typicode.com/todos', { title: taskName, completed: false })
+            this.http.post<TaskItem>(this.apiUrl, { title: taskName })
                 .subscribe(created => {
                     this.tasks.update(list => [...list, created]);
                 });
