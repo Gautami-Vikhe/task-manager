@@ -7,6 +7,8 @@ import { TaskItem } from "./task-items";
     providedIn:'root'
 })
 export class task{
+    private apiUrl = 'http://localhost:5048/api/tasks';
+
     tasks = signal<TaskItem[]>([]);
     loading = signal(false);
     errorMessage = signal('');
@@ -17,12 +19,12 @@ export class task{
         this.loading.set(true);
         this.errorMessage.set('');
 
-        this.http.get<TaskItem[]>('https://jsonplaceholder.typicode.com/todos?_limit=5')
+        this.http.get<TaskItem[]>(this.apiUrl)
             .pipe(
                 retry(2),
                 catchError((err: HttpErrorResponse)=>{
                     if(err.status==0){
-                        this.errorMessage.set('Cannot reach the server.Please check your internet.');
+                        this.errorMessage.set('Cannot reach the server. Is the API running?');
                     }
                     else{
                         this.errorMessage.set('Could not load tasks (error '+err.status + ').');
