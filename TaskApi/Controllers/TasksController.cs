@@ -18,4 +18,12 @@ public class TasksController : ControllerBase
     {
         return Ok(tasks);
     }
+
+    [HttpPost]
+    public ActionResult<TaskItem> Create(TaskItem newTask)
+    {
+        newTask.Id=tasks.Count==0 ? 1 : tasks.Max(t=>t.Id)+1;
+        tasks.Add(newTask);
+        return StatusCode(201,newTask);
+          }
 }
